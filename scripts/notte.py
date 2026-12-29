@@ -27,7 +27,7 @@ if prov!=oggi:
     c=giro('interrogazioni.py',T)
     if c==3: note.append('Interrogazioni: il servizio dati della Camera non è disponibile')
     elif c: guai.append('Interrogazioni: file ricevuto ma non leggibile')
-    elif sum(json.load(open(T+'/v/domande.json'))['tutte'][k] for k in('n',))<leggi('v/domande.json')['tutte']['n']: guai.append('Interrogazioni: totali scesi, dati nuovi scartati')
+    elif sum(json.load(open(T+'/v/domande.json'))['tutte'][k] for k in('n',))<leggi('v/domande.json').get('base',0): guai.append('Interrogazioni: totali scesi, dati nuovi scartati')
     else: copia(T)
   except Exception as e: guai.append(f'Interrogazioni: {type(e).__name__}')
 else: note+=[x for x in sal.get('note',[]) if x.startswith('Interrogazioni')]
@@ -37,6 +37,9 @@ try:
   if c==3: note.append('Testi della Camera: resoconti non raggiungibili, si riprova al prossimo giro')
   elif c: guai.append('Testi della Camera: il programma si è fermato')
 except Exception as e: guai.append(f'Testi della Camera: {type(e).__name__}')
+try:
+  if giro('riepilogo.py',D): guai.append('Riepilogo: il programma si è fermato')
+except Exception as e: guai.append(f'Riepilogo: {type(e).__name__}')
 # controlli di freschezza
 F=leggi('v/fonte.json',{}); s=leggi('v/stato.json',{}); al=leggi('v/domande.json',{}).get('al',''); al=al and f'{al[:4]}-{al[4:6]}-{al[6:]}'; PR=leggi('prossimi.json',{}).get('fino',{})
 gg=lambda d:(ora.date()-DT.date.fromisoformat(d[:10])).days if d else 999
@@ -50,5 +53,5 @@ for k,n in(('C','della Camera'),('S','del Senato')):
   if k in PR and gg(PR[k])>-5: note.append(f'Calendario {n}: finito o quasi, va aggiunto quello nuovo')
 reg=[r for r in sal.get('registro',[]) if r[0]!=oggi]; vecchi=[r for r in sal.get('registro',[]) if r[0]==oggi]
 reg.append([oggi,int(not guai),'; '.join(guai)])
-json.dump({'giro':ora.isoformat(timespec='minutes'),'votiCamera':s.get('votiC'),'votiSenato':s.get('votiS'),'leggi':s.get('leggiAl'),'interrogazioni':al,'interrogazioni_provato':prov,'calendario':PR,'guai':guai,'note':sorted(set(note)),'registro':reg[-120:]},open(D+'/salute.json','w'),ensure_ascii=False,indent=1)
+json.dump({'giro':ora.isoformat(timespec='minutes'),'votiCamera':s.get('votiC'),'votiSenato':s.get('votiS'),'leggi':s.get('leggiAl'),'interrogazioni':al,'interrogazioni_provato':prov,'resoconti':leggi('testi_camera.json',{}).get('al',''),'calendario':PR,'guai':guai,'note':sorted(set(note)),'registro':reg[-120:]},open(D+'/salute.json','w'),ensure_ascii=False,indent=1)
 print('GUAI:',guai,'NOTE:',note); sys.exit(1 if guai else 0)

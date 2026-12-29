@@ -90,7 +90,7 @@ for k,f in(('tutte',lambda w:1),('camera',lambda w:not w['sen']),('senato',lambd
   X=[w for w in A if f(w)]; B=C.defaultdict(list)
   for w in X: B[w['m']].append(w)
   ST[k]=dict(stat(X),a=andamento(X),m=[dict(stat(v),a=andamento(v),k=m) for m,v in B.items() if len(v)>=30 and m!='Altri'])
-ST['al']=ultimo
+ST['al']=ultimo; ST['base']=len(A)
 def scrivi(o,p): os.makedirs(os.path.dirname(OUT+'/'+p) or '.',exist_ok=True); json.dump(o,open(OUT+'/'+p+'.tmp','w'),ensure_ascii=False,separators=(',',':')); os.replace(OUT+'/'+p+'.tmp',OUT+'/'+p)
 for m,x in M.items():
   for z in x.values(): z.sort(key=lambda r:(r[0],'ipmro?'.index(r[3]),r[1]))
