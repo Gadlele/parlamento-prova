@@ -1,0 +1,49 @@
+name: Aggiornamento automatico
+on:
+  schedule:
+    - cron: "40 5 * * *"    # 6.40 in Italia (7.40 con l'ora legale)
+    - cron: "10 13 * * *"   # secondo giro nel primo pomeriggio
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: aggiornamento
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Riprende i dati di ieri
+        run: |
+          git fetch -q --depth 1 origin dati
+          mkdir dati && git archive FETCH_HEAD | tar -x -C dati
+      - name: Aggiorna e controlla
+        id: giro
+        continue-on-error: true
+        run: python scripts/notte.py dati
+      - name: Salva i dati
+        run: |
+          cd dati && git init -q -b dati
+          git config user.name "aggiornamento automatico" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Dati del $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dati
+          rm -rf .git
+      - name: Prepara il sito
+        run: mkdir pubblico && cp -r site/. dati/. pubblico/
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: pubblico}
+      - id: pubblica
+        uses: actions/deploy-pages@v4
+      - name: Avvisa se qualcosa non va
+        if: steps.giro.outcome == 'failure'
+        run: echo "::error::Qualcosa va guardato, vedi il passaggio Aggiorna e controlla" && exit 1
