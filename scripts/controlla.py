@@ -1,15 +1,16 @@
-import json,sys,random,gzip,glob,re
-D=sys.argv[1]; a=json.load(open(D+'/aperte.json')); c=[x for x in a if x[1]=='C']; ok=[x for x in c if x[7].startswith('Chiede')]
-no=[x for x in c if not x[7].startswith('Chiede')]
-print('APERTE CAMERA',len(c),'con domanda',len(ok),'con caso',sum('¶' in x[7] for x in ok))
-random.seed(4)
-for x in random.sample(ok,45): print('OK',x[0],x[7])
-import collections; print('SENZA per anno',collections.Counter(x[2][:4] for x in no))
-S=random.sample(no,min(12,len(no))); T=0
-t=json.load(open(D+'/testi_camera.json'))['t']
-for x in S: print('NO',x[0],x[2],x[4],t.get(x[0]))
-g=[r for f in glob.glob(D+'/g/*.json') for r in json.load(open(f))['p'] if r[2]=='C' and r[3]!='o']
-print('APERTE tutti gli atti Camera non odg',len(g),'con testo',sum(r[8].startswith(('Chiede','Vuole')) for r in g)); print('NO tipi',collections.Counter(r[3] for r in g if not r[8].startswith(('Chiede','Vuole'))))
-for r in random.sample([r for r in g if r[3] in 'mr' and r[8].startswith('Vuole')],5): print('OK',r[1],r[8])
-
-print('APERTE residui',sum(bool(re.search(r'— \d|\d —|- —',x[7])) for x in ok))
+import json,sys,glob,collections as C,random,re
+D=sys.argv[1]; S=json.load(open(D+'/testi_camera.json')); V={}; R={}
+for p in glob.glob(D+'/g/*.json'):
+  x=json.load(open(p)); m=p[-11:-5]
+  for q in x['p']:
+    if q[2]=='C' and q[3]!='o': V[q[1].replace('/','-')]=[m+q[0]]+q[3:8]
+  for q in x['r']:
+    if q[2]=='C': R[q[1].replace('/','-')]=m+q[0]
+N=S['n']; random.seed(1); nz=lambda s:sorted(re.sub(r'\W',' ',s.lower()).split())
+co=[i for i in N if i in V]; print('APERTE veri',len(V),'ricavati',len(N),'comuni',len(co),'solo nei PDF',sorted(set(N)-set(V))[-15:])
+for j,nome in enumerate(('data','tipo','ministero','firma','gruppo')):
+  z=[i for i in co if (nz(N[i][j])!=nz(V[i][j]) if j==3 else N[i][j]!=V[i][j])]; print('APERTE',nome,'diversi',len(z)); print('NO',[(i,N[i][j],V[i][j]) for i in random.sample(z,min(12,len(z)))])
+print('APERTE per tipo mancanti',C.Counter(i[0] for i in V if i not in N),'di',C.Counter(i[0] for i in V))
+print('APERTE mancanti ultimi 3 mesi',C.Counter(i[0] for i,v in V.items() if i not in N and v[0]>='202610'),'su',sum(v[0]>='202610' for v in V.values()))
+r4=[i for i in R if i[0]=='4']; q=S['ris']; print('APERTE risposte vere 4-',len(r4),'ricavate',len(q),'comuni',len(set(q)&set(r4)),'stessa data',sum(q[i]==R[i] for i in set(q)&set(r4)),'solo PDF',[(i,q[i],V.get(i,['?'])[-1]) for i in sorted(set(q)-set(R))[-12:]])
+z=[i for i in set(q)&set(r4) if q[i]!=R[i]]; print('NO date risposte',[(i,q[i],R[i]) for i in z[:10]]); print('NO perse',[(i,R[i]) for i in sorted(set(r4)-set(q))[-12:]])

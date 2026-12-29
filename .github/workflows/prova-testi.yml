@@ -12,6 +12,6 @@ jobs:
         with: {name: testi, path: testi, run-id: 52525758876, github-token: "${{ github.token }}"}
       - run: |
           git fetch -q --depth 1 origin dati && mkdir d && git archive FETCH_HEAD | tar -x -C d
-          python3 -I scripts/testi_camera.py d testi
+          rm d/testi_camera.json; PROVA=1 python3 -I scripts/testi_camera.py d testi
           python3 scripts/controlla.py d testi
           mkdir e && cp d/testi_camera.json e/ && cd e && git init -q -b prova-dati && git config user.name aggiornamento && git config user.email noreply@users.noreply.github.com && git add -A && git commit -qm "Domande estratte" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prova-dati
