@@ -78,7 +78,7 @@ def seduta(x):
     firme=nz(h[-1][1])[-150:] if h and c in '345' else nz(x[a:a+300]) if c in '1267' else ''
     if f: r[m[1]]=[f,re.sub(' +',' ',firme).strip()]
     if re.match(r'[\s.]*R\s*(?:ISPOSTA|isposta)\b',x[a:a+40]):
-      if g and m[1] not in GIA: S['ris'].setdefault(m[1],g)
+      if g and m[1] not in GIA: S['ris'][m[1]]=max(g,S['ris'].get(m[1],''))
       continue
     if m[1] in NOTI or m[1] in S['n'] or not g: continue
     if c in '345':
