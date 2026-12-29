@@ -8,9 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -yq poppler-utils >/dev/null
-      - run: python3 scripts/scarica_testi.py
-      - uses: actions/upload-artifact@v4
-        with: {name: testi, path: testi, retention-days: 3, compression-level: 0}
+      - uses: actions/download-artifact@v4
+        with: {name: testi, path: testi, run-id: 52525758876, github-token: "${{ github.token }}"}
       - run: |
           git fetch -q --depth 1 origin dati && mkdir d && git archive FETCH_HEAD | tar -x -C d
           python3 -I scripts/testi_camera.py d testi

@@ -11,3 +11,5 @@ for x in S: print('NO',x[0],x[2],x[4],t.get(x[0]))
 g=[r for f in glob.glob(D+'/g/*.json') for r in json.load(open(f))['p'] if r[2]=='C' and r[3]!='o']
 print('APERTE tutti gli atti Camera non odg',len(g),'con testo',sum(r[8].startswith(('Chiede','Vuole')) for r in g)); print('NO tipi',collections.Counter(r[3] for r in g if not r[8].startswith(('Chiede','Vuole'))))
 for r in random.sample([r for r in g if r[3] in 'mr' and r[8].startswith('Vuole')],5): print('OK',r[1],r[8])
+
+print('APERTE residui',sum(bool(re.search(r'— \d|\d —|- —',x[7])) for x in ok))

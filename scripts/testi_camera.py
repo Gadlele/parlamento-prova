@@ -10,7 +10,7 @@ taglia=lambda s,k:s if len(s)<=k else s[:k].rsplit(' ',1)[0].rstrip(' ,;:')+'…
 OVVIO=re.compile(r"(a conoscenza|al corrente|informat[oaie]|consapevol[ei])\b",re.I)
 VAGA=re.compile(r'fatti (?:esposti|riportati|descritti|illustrati|narrati|suddetti|citati|di cui)|in premessa|quanto (?:esposto|rappresentato|descritto|riportato|illustrato|sopra)|caso esposto|situazione (?:descritta|esposta)|vicenda')
 nz=lambda x:re.sub(r'[^A-Z ]',' ',''.join(c for c in unicodedata.normalize('NFD',x.upper()) if not unicodedata.combining(c)))
-TESTATA=re.compile(r'^(Atti Parlamentari|XIX LEGISLATURA.*|Camera dei Deputati|[—–-] ?\d+ ?[—–-]|.*ALLEGATO B AI RESOCONTI.*|Atti Parlamentari.*Camera dei Deputati)$')
+TESTATA=re.compile(r'^(Atti Parlamentari|XIX LEGISLATURA.*|Camera dei Deputati|[—–-]? ?\d{0,5} ?[—–-]?|.*ALLEGATO B AI RESOCONTI.*|Atti Parlamentari.*Camera dei Deputati)$')
 def leggi(pdf):
   """Testo nell'ordine giusto: pagina per pagina, prima la colonna sinistra poi la destra; un titolo a tutta larghezza chiude le colonne sopra."""
   x=subprocess.run(['pdftotext','-bbox-layout',pdf,'-'],check=True,capture_output=True).stdout.decode('utf-8','replace'); out=[]
@@ -21,7 +21,7 @@ def leggi(pdf):
       if t and not TESTATA.match(t): L.append((float(m[2]),float(m[1]),float(m[3]),t))
     fasce=sorted(l[0] for l in L if l[1]<mid-12 and l[2]>mid+12); f=lambda y:sum(b<=y+1 for b in fasce)
     L.sort(key=lambda l:(f(l[0]),0 if l[1]<mid-12 and l[2]>mid+12 else 1 if l[1]<mid-12 else 2,round(l[0]),l[1])); out+=[l[3] for l in L]
-  return re.sub(r'(?<=[a-zàèéìòù])[-\xad]\n(?=[a-zàèéìòù])','','\n'+'\n'.join(out)+'\n')
+  return re.sub(r'(?:(?<=[a-zàèéìòù])[-\xad]\n(?=[a-zàèéìòù])|(?<=[A-ZÀ-Ý])[-\xad]\n(?=[A-ZÀ-Ý]))','','\n'+'\n'.join(out)+'\n')
 def frase(b):
   """b = testo di un atto, dalla fine del precedente al suo numero."""
   imp=list(re.finditer(r'\bimpegna(?:no)?\s+(?:il|la|i)\s+(?:Governo|Presidente del Consiglio[^:]{0,40})\s*[:,]?\s',b))
