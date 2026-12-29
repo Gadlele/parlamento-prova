@@ -33,6 +33,26 @@ taglia=lambda s,k:s if len(s)<=k else s[:k].rsplit(' ',1)[0]+'…'
 def premessa(s):
   p=re.split(r'(?:Premesso|premesso|Per sapere)[^:]{0,60}:\s*',s,maxsplit=1)
   return taglia((p[1] if len(p)>1 else re.sub(r'^.*?seduta n\.\s*\d+\s*','',s)).strip(),170)
+OVVIO=re.compile(r"(a conoscenza|al corrente|informat[oaie]|consapevol[ei])\b",re.I)
+def richiesta(d):
+  """La domanda vera e propria, con le parole dell'atto: ciò che segue l'ultimo 'si chiede di sapere'."""
+  d=re.sub(r'\s*\(\d[-/]\d+\)\s*$','',re.sub(r'\s+',' ',d)).strip()
+  ms=list(re.finditer(r'\b(?:si )?chied(?:e|ono|esi)(?: (?:di|per|altresì di) sapere| di conoscere)?\s*[:,]?\s*(?=(?:se|quali|quale|quando|come|perché|per quale|per quali|che cosa|cosa|quanti|quante|quanto|in che|in quali|in quale|a quanto|a quali|a che|con quali|con quale|entro|chi|qual|di)\b)',d,re.I))
+  if not ms: return ''
+  pz=[x.strip(' ,.') for x in re.split(r';\s*',d[ms[-1].end():]) if len(x.strip(' ,.'))>12]
+  if not pz: return ''
+  utili=[x for x in pz if not(OVVIO.search(x[:90]) and len(x)<190)] or pz
+  t=utili[0]
+  for x in utili[1:]:
+    if len(t)+len(x)>230: break
+    t+='; '+x
+  t=re.sub(r"\bil Ministro in indirizzo\b",'il ministro',re.sub(r"\bi Ministri in indirizzo\b",'i ministri',t))
+  return 'Chiede '+taglia(t,260)
+def domanda(d):
+  """Richiesta; se rimanda genericamente ai 'fatti esposti' aggiunge l'inizio della premessa."""
+  q=richiesta(d)
+  if re.search(r'fatti (?:esposti|riportati|descritti|illustrati|narrati|suddetti|citati)|in premessa|quanto (?:esposto|rappresentato|descritto|riportato|illustrato)|caso esposto|situazione (?:descritta|esposta)|vicenda',q): q=taglia(q,170).rstrip('.')+' ¶ '+taglia(premessa(d).rstrip('…'),150)
+  return q
 def impegno(d):
   d=re.sub(r'\s+',' ',d); ms=list(re.finditer(r'\b[Ii](?:mpegna|MPEGNA)\s+(il [Gg]overno|il GOVERNO|IL GOVERNO|il Consiglio di [Pp]residenza|l.Ufficio di Presidenza)\s*[:,]?\s*',d))
   if not ms: return ''
@@ -50,7 +70,7 @@ for s,v in D.items():
   dl=sorted((re.search(r'delegato_(\d+)_(\d+)',x).group(2,1) for x in v.get('rif_delegato',[]))); mm=N.get(dl[-1][1],'Altri') if dl else ''
   a=u(g(v,'creator')); q=re.match(r'(.*?)\s*\((.*)\)\s*$',a); chi,gr=(nm(q[1]),G(q[2])) if q else (nm(a),'')
   risp='risposta' in v; st='r' if risp else 'x' if g(v,'concluso')=='1' else 'o'; ar,te=temi(v); arg='Argomenti: '+', '.join(ar) if ar else ''
-  de=u(g(v,'description')); tx=(impegno(de) if k=='o' and de else premessa(de) if sen and k!='o' else '') or (arg if k=='o' or not sen else '')
+  de=u(g(v,'description')); tx=(impegno(de) if k=='o' and de else (k in 'ip' and domanda(de) or premessa(de)) if sen and k!='o' else '') or (arg if k=='o' or not sen else '')
   idn=g(v,'identifier'); ultimo=max(ultimo,d); row=[idn,'S' if sen else 'C',k,mm,chi,gr,st,tx]
   M[d[:6]]['p'].append([d[6:]]+row)
   if risp and re.fullmatch(r'\d{8}',e) and k in 'ip': M[e[:6]]['r'].append([e[6:]]+row+[d]); ultimo=max(ultimo,e)
