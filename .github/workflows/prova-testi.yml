@@ -1,0 +1,20 @@
+name: Prova testi Camera
+on: {push: {branches: [prova-testi]}}
+permissions: {contents: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          sudo apt-get install -yq poppler-utils >/dev/null 2>&1 || true
+          UA='parlamento-prova/1.0'; B=https://documenti.camera.it
+          echo "== robots"; curl -sS -m 40 -A "$UA" -w "\n%{http_code}\n" $B/robots.txt | head -40
+          for n in 0100 0570 0756 0765; do
+            f=leg.19.sed$n.allegato_b
+            for e in pdf htm; do
+              curl -sSL -m 90 -A "$UA" -o $n.$e -w "$n $e %{http_code} %{size_download} %{content_type}\n" $B/leg19/resoconti/assemblea/html/sed$n/$f.$e || true; sleep 3
+            done
+            if head -c4 $n.pdf | grep -q PDF; then pdftotext $n.pdf $n.txt; grep -c 'er sapere' $n.txt; grep -oE '\([2-5]-[0-9]{5}\)' $n.txt | sort -u | wc -l; fi
+          done
+          echo "== testo"; sed -n '400,560p' 0756.txt || true
