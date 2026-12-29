@@ -51,7 +51,7 @@ PG={'PD':'Pd','NM':'Noi moderati','AVS':'Avs','IV':'Iv'}
 try: DEP=[(nz(x[0]).split(),nz(x[1]).split(),x[0]+' '+x[1],PG.get(x[3],x[3])) for x in json.load(open(D+'/v/persone.json')) if x[2]=='C']
 except OSError: DEP=[]
 def ministero(x):
-  x=re.sub(' +',' ',nz(x)); z=[(m.start(),b) for a,b in MIN for m in [a.search(x)] if m]; return min(z)[1] if z else ''
+  x=re.sub(' +',' ',nz(x)); z=[(m.start(),b) for a,b in MIN for m in [a.search(x)] if m]; z=[b for _,b in sorted(z)]; return (z[1] if len(z)>1 and z[0]=='Presidenza del Consiglio' else z[0]) if z else '' # se c'è anche un ministero, di norma risponde quello
 def deputato(x):
   """Primo firmatario: cognome come scritto nel resoconto, con il nome solo quando serve a distinguere."""
   w=nz(re.split(r',|\s+[eE]d?\s+(?=[A-ZÀ-Ý])',x.strip(' «»\n'))[0]).split()
@@ -71,8 +71,8 @@ DEP=[(*d[:2],*come(d)) for d in DEP]
 def seduta(x):
   a=0; r={}; z=re.search(r"SEDUTADEL(?:L['’])?(\d+)[°ºo]?([A-Z]+)(\d{4})",re.sub(r'\s','',x[1])); g='%s%02d%02d'%(z[3],MESI[z[2]],int(z[1])) if z and z[2] in MESI else ''
   if not g: print('Data della seduta non trovata',re.findall(r'SEDUT.{40}',x[1])[:2])
-  x=x[0]
-  for m in re.finditer(r'\n\s*\(([1-7]-\d{5})\)',x):
+  x=x[0]; S['al']=max(S.get('al',''),g)
+  for m in re.finditer(r'(?:\n\s*|(?<=[.;:?!»”]) )\(([1-7]-\d{5})\)(?=\s*(?:\n|«|$))',x):
     b=x[a:m.start()]; a=m.end(); f=frase(b) if m[1] not in S['t'] else ''; c=m[1][0]
     h=list(re.finditer(r'\n([^\n]*(?:\n[^\n]*){0,8}?)\.\s*[—–]\s*(A[li]\b.{0,900}?)(?:\.\s*[—–]|[—–]\s*[Pp]er|[Pp]er\s+(?:sapere|conoscere)|premesso)',b,re.S)); dopo=re.match(r'[\s.]*«(.{3,400}?)»',x[a:a+500],re.S)
     firme=nz(h[-1][1])[-150:] if h and c in '345' else nz(x[a:a+300]) if c in '1267' else ''
@@ -136,7 +136,7 @@ def aggiungi():
   for i,e in S['ris'].items():
     if i not in ids: continue
     k,q=ids[i]
-    if q[7]=='r': continue
+    if q[7]=='r' or e<=k+q[0]: continue # i numeri si ripetono da una legislatura all'altra
     q[7]='r'; G.setdefault(e[:6],{'p':[],'r':[]})['r'].append([e[6:]]+q[1:]+[k+q[0]]); toc|={k,e[:6]}; via.add(i); nr+=1
   for k in toc:
     for z in G[k].values(): z.sort(key=lambda r:(r[0],'ipmro?'.index(r[3]),r[1]))
