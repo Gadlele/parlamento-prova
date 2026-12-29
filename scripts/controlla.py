@@ -5,8 +5,9 @@ print('APERTE CAMERA',len(c),'con domanda',len(ok),'con caso',sum('¶' in x[7] f
 random.seed(4)
 for x in random.sample(ok,45): print('OK',x[0],x[7])
 import collections; print('SENZA per anno',collections.Counter(x[2][:4] for x in no))
-S=random.sample(no,min(12,len(no))); T={f:gzip.open(f,'rt').read() for f in glob.glob(sys.argv[2]+'/*')}
-for x in S:
-  k='('+x[0]+')'; h=[(f[-11:-7],t.find('\n'+k)) for f,t in T.items() if k in t]; print('NO',x[0],x[2],h[:3])
-  for f,p in h[:1]:
-    t=T[sys.argv[2]+'/'+f+'.txt.gz']; p=t.find(k); print('   ',re.sub(r'\s+',' ',t[max(0,p-700):p+15]))
+S=random.sample(no,min(12,len(no))); T=0
+t=json.load(open(D+'/testi_camera.json'))['t']
+for x in S: print('NO',x[0],x[2],x[4],t.get(x[0]))
+g=[r for f in glob.glob(D+'/g/*.json') for r in json.load(open(f))['p'] if r[2]=='C' and r[3]!='o']
+print('APERTE tutti gli atti Camera non odg',len(g),'con testo',sum(r[8].startswith(('Chiede','Vuole')) for r in g)); print('NO tipi',collections.Counter(r[3] for r in g if not r[8].startswith(('Chiede','Vuole'))))
+for r in random.sample([r for r in g if r[3] in 'mr' and r[8].startswith('Vuole')],5): print('OK',r[1],r[8])

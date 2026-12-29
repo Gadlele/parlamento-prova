@@ -12,8 +12,7 @@ while vuote<12 and n<1200:
             time.sleep(20)
         except Exception: d=None; time.sleep(20)
     if d and d[:4]==b'%PDF':
-        open('x.pdf','wb').write(d); subprocess.run(['pdftotext','x.pdf','x.txt'],check=True)
-        gzip.open('testi/%04d.txt.gz'%n,'wb').write(open('x.txt','rb').read()); vuote=0
+        open('testi/%04d.pdf'%n,'wb').write(d); vuote=0
     else: manca.append(n); vuote+=1
     time.sleep(1.5)
 print('ultima',n,'mancanti',manca)
