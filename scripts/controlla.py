@@ -20,21 +20,14 @@ def T(n):
   src=open('scripts/testi_camera.py').read(); a=src[src.index("TESTATA="):src.index("def frase")]; g={'re':re,'subprocess':subprocess,'html':__import__('html')}; exec(a,g); return g['leggi'](sys.argv[2]+'/%04d.pdf'%n)[0]
 sn=lambda s:nz(s)[0:]
 vere=[i for i in co if not set(nz(N[i][3]))&set(nz(V[i][3]))]; print('APERTE firme davvero diverse',len(vere)); print('NO',[(i,N[i][3],V[i][3]) for i in vere[:25]])
-miss=[i for i,v in V.items() if i not in N and i[0] in '45' and v[0]>='202610']; n0=0
-for n in range(767,700,-1):
+miss=[i for i,v in V.items() if i not in N and i[0] in '45' and v[0]>='202609']; print('NO miss',len(miss)); n0=0
+for n in range(767,690,-1):
   try: t=T(n)
   except Exception: continue
   for i in miss:
     k=t.find('('+i+')')
     if k<0 or n0>9: continue
-    n0+=1; b=t[max(0,t.rfind('* * *',0,k)):k+30]; j=b.rfind('Al Min'); j=j if j>=0 else 0
-    print('NO',i,V[i][3],V[i][2],'>>',repr(b[max(0,j-160):j+130]),'...',repr(b[-60:]))
-  if n in (755,756,757,758,745,746,747): 
-    for m in list(re.finditer(r'RISPOSTA|Risposta\.',t))[:2]: print('NO RISP',n,repr(t[max(0,m.start()-350):m.start()+200]))
-    if n==756: print('NO coda',repr(t[-900:]))
-print('NO miss trovati',sum(1 for _ in miss))
-for i in ('4-09417','4-09351','4-09236'):
-  for n in range(767,700,-1):
-    try: t=T(n)
-    except Exception: continue
-    for m in re.finditer(re.escape(i),t): print('NO dove',i,n,repr(t[max(0,m.start()-200):m.start()+260]))
+    n0+=1; b=t[max(0,t.rfind('* * *',0,k)):k+30]; j=max(0,b.rfind('. — A')); print('NO',n,i,V[i][3],'>>',repr(b[max(0,j-160):j+130]))
+print('NO firma/gruppo',[(i,N[i][3:],V[i][3:5]) for i in random.sample([i for i in co if N[i][3:5]!=V[i][3:5]],20)])
+c=C.Counter((N[i][2],V[i][2]) for i in co if N[i][2]!=V[i][2]); print('NO minist',c.most_common(14)); print('APERTE presidenza giusta',sum(N[i][2]==V[i][2]=='Presidenza del Consiglio' for i in co))
+rec=[i for i in V if V[i][0]>='202609' and i[0]=='4']; print('APERTE scritte da settembre',len(rec),'trovate',sum(i in N for i in rec),'gruppo uguale',sum(i in N and N[i][4]==V[i][4] for i in rec))

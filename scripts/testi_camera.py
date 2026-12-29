@@ -57,19 +57,27 @@ def deputato(x):
   w=nz(re.split(r',|\s+[eE]d?\s+(?=[A-ZÀ-Ý])',x.strip(' «»\n'))[0]).split()
   c=[d for d in DEP if w==d[0]] or [d for d in DEP if w in(d[1]+d[0],d[0]+d[1],d[1][:1]+d[0])] or [d for d in DEP if w and ''.join(w)==''.join(d[0])] or [d for d in DEP if len(w)==1 and w[0]==d[0][0]]
   return c[0][2:] if len(c)==1 else None
-NOTI=set(); GIA=set()
+NOTI=set(); GIA=set(); COME={}
 for p in glob.glob(D+'/g/*.json'):
   for q in json.load(open(p))['p']:
+    if q[2]=='C': COME[q[5]]=max(COME.get(q[5],('','')),(os.path.basename(p)[:6]+q[0],q[6]))
     if q[2]=='C': NOTI.add(q[1].replace('/','-')); GIA.update([q[1].replace('/','-')] if q[7]=='r' else [])
 if os.environ.get('PROVA'): NOTI=set(); GIA=set()
+def come(d):
+  z=[(COME[c][0],c,COME[c][1]) for c in COME if (w:=nz(c).split())[:len(d[0])]==d[0] and set(w[len(d[0]):])&set(d[1])]
+  if not z and sum(e[0]==d[0] for e in DEP)==1: z=[(COME[c][0],c,COME[c][1]) for c in COME if nz(c).split()[:len(d[0])]==d[0]]
+  return (max(z)[1:] if z else None) or d[2:]
+DEP=[(*d[:2],*come(d)) for d in DEP]
 def seduta(x):
-  a=0; r={}; z=re.search(r"SEDUTA DEL(?:L['’])? ?(\d+)\D? (\w+) (\d{4})",x[1]); g='%s%02d%02d'%(z[3],MESI[z[2]],int(z[1])) if z and z[2] in MESI else ''; x=x[0]
+  a=0; r={}; z=re.search(r"SEDUTADEL(?:L['’])?(\d+)[°ºo]?([A-Z]+)(\d{4})",re.sub(r'\s','',x[1])); g='%s%02d%02d'%(z[3],MESI[z[2]],int(z[1])) if z and z[2] in MESI else ''
+  if not g: print('Data della seduta non trovata',re.findall(r'SEDUT.{40}',x[1])[:2])
+  x=x[0]
   for m in re.finditer(r'\n\s*\(([1-7]-\d{5})\)',x):
     b=x[a:m.start()]; a=m.end(); f=frase(b) if m[1] not in S['t'] else ''; c=m[1][0]
     h=list(re.finditer(r'\n([^\n]*(?:\n[^\n]*){0,8}?)\.\s*[—–]\s*(A[li]\b.{0,900}?)(?:\.\s*[—–]|[—–]\s*[Pp]er|[Pp]er\s+(?:sapere|conoscere)|premesso)',b,re.S)); dopo=re.match(r'[\s.]*«(.{3,400}?)»',x[a:a+500],re.S)
     firme=nz(h[-1][1])[-150:] if h and c in '345' else nz(x[a:a+300]) if c in '1267' else ''
     if f: r[m[1]]=[f,re.sub(' +',' ',firme).strip()]
-    if re.match(r'[\s.]*R(?:ISPOSTA|isposta)\b',x[a:a+40]):
+    if re.match(r'[\s.]*R\s*(?:ISPOSTA|isposta)\b',x[a:a+40]):
       if g and m[1] not in GIA: S['ris'].setdefault(m[1],g)
       continue
     if m[1] in NOTI or m[1] in S['n'] or not g: continue
