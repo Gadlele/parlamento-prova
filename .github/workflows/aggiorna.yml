@@ -27,6 +27,8 @@ jobs:
         run: |
           git fetch -q --depth 1 origin dati
           mkdir dati && git archive FETCH_HEAD | tar -x -C dati
+      - name: Programma per leggere i PDF
+        run: sudo apt-get update -q >/dev/null && sudo apt-get install -yq poppler-utils >/dev/null
       - name: Aggiorna e controlla
         id: giro
         continue-on-error: true
@@ -39,7 +41,7 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dati
           rm -rf .git
       - name: Prepara il sito
-        run: mkdir pubblico && cp -r site/. dati/. pubblico/
+        run: mkdir pubblico && cp -r site/. dati/. pubblico/ && rm -f pubblico/testi_camera.json
       - uses: actions/upload-pages-artifact@v3
         with: {path: pubblico}
       - id: pubblica

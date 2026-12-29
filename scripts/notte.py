@@ -31,6 +31,12 @@ if prov!=oggi:
     else: copia(T)
   except Exception as e: guai.append(f'Interrogazioni: {type(e).__name__}')
 else: note+=[x for x in sal.get('note',[]) if x.startswith('Interrogazioni')]
+# testi delle interrogazioni della Camera, dai resoconti ufficiali
+try:
+  c=giro('testi_camera.py',D)
+  if c==3: note.append('Testi della Camera: resoconti non raggiungibili, si riprova al prossimo giro')
+  elif c: guai.append('Testi della Camera: il programma si è fermato')
+except Exception as e: guai.append(f'Testi della Camera: {type(e).__name__}')
 # controlli di freschezza
 F=leggi('v/fonte.json',{}); s=leggi('v/stato.json',{}); al=leggi('v/domande.json',{}).get('al',''); al=al and f'{al[:4]}-{al[4:6]}-{al[6:]}'; PR=leggi('prossimi.json',{}).get('fino',{})
 gg=lambda d:(ora.date()-DT.date.fromisoformat(d[:10])).days if d else 999
