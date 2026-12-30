@@ -1,5 +1,5 @@
 # Parlamento, prova automatica
-Sito di prova con i dati del Parlamento italiano. Si aggiorna da solo due volte al giorno. Non è un sito ufficiale e non ha legami con Camera e Senato.
+Sito di prova con i dati del Parlamento italiano. Si aggiorna da solo più volte al giorno. Non è un sito ufficiale e non ha legami con Camera e Senato.
 
 - `scripts/voti_e_leggi.py`: voti, leggi, eletti e scadenze dei decreti, dalla raccolta aperta [Bussola Parlamentare](https://github.com/riccardolucifora07-web/bussola-parlamentare)
 - `scripts/interrogazioni.py`: interrogazioni e altri atti, dal file ufficiale di [dati.camera.it](https://dati.camera.it/)
