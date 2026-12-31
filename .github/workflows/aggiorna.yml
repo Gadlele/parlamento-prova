@@ -50,6 +50,17 @@ jobs:
         with: {path: pubblico}
       - id: pubblica
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # se GitHub ha un intoppo momentaneo si aspetta e si riprova una volta
+      - name: Attesa prima di riprovare
+        if: steps.pubblica.outcome == 'failure'
+        run: sleep 120
+      - if: steps.pubblica.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v3
+        with: {path: pubblico, name: secondo-tentativo}
+      - if: steps.pubblica.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: {artifact_name: secondo-tentativo}
       - name: Avvisa se qualcosa non va
         if: steps.giro.outcome == 'failure'
         run: echo "::error::Qualcosa va guardato, vedi il passaggio Aggiorna e controlla" && exit 1
