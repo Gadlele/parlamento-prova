@@ -1,0 +1,529 @@
+{
+ "aggiornato": "29 dicembre 2026",
+ "nota": "Date previste: possono cambiare, soprattutto le più lontane. Il calendario del Senato arriva al 29 luglio 2027, quello della Camera al 29 gennaio.",
+ "fonti": [
+  [
+   "Senato, calendario aggiornato al 9 dicembre 2026",
+   "https://www.senato.it/lavori/assemblea/calendario-dei-lavori"
+  ],
+  [
+   "Camera, calendario di gennaio, deciso il 23 dicembre 2026",
+   "https://www.camera.it/leg19/76"
+  ]
+ ],
+ "voci": [
+  {
+   "data": "2026-12-28",
+   "fine": "2026-12-29",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Legge di bilancio 2027: esame e voto finale"
+  },
+  {
+   "data": "2026-12-30",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Seduta alle 10 sulla legge di bilancio, solo se serve"
+  },
+  {
+   "data": "2027-01-04",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Seduta alle 12 per eventuali comunicazioni del Presidente, solo se serve"
+  },
+  {
+   "data": "2027-01-08",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Alle 10 accordi internazionali da ratificare e risposte del governo alle interrogazioni"
+  },
+  {
+   "data": "2027-01-11",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Riprende l'Aula, dalle 14",
+   "punti": [
+    "Accordo tra Italia e Svizzera sul trasporto in autobus tra i due Paesi (C. 2714)"
+   ]
+  },
+  {
+   "data": "2027-01-12",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Decreto infrastrutture, professioni sanitarie, educatori",
+   "fine": "2027-01-14",
+   "punti": [
+    "Decreto infrastrutture, trasporti e casa (S. 2110)",
+    "Delega al governo sulle professioni sanitarie (S. 2082)",
+    "Regole per educatori e pedagogisti (S. 1712)",
+    "Corsi di primo soccorso (S. 566 e 1550)",
+    "Inserimento al lavoro delle persone autistiche (S. 647)"
+   ]
+  },
+  {
+   "data": "2027-01-12",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Tribunali, Corte penale internazionale, prodotti degli insediamenti israeliani",
+   "fine": "2027-01-15",
+   "punti": [
+    "Riforma delle circoscrizioni giudiziarie, cioè quali tribunali coprono quali territori (C. 2646)",
+    "Mozioni a tutela della Corte penale internazionale",
+    "Mozioni sulle disabilità invisibili",
+    "Divieto di importare e pubblicizzare beni e servizi degli insediamenti israeliani nel territorio palestinese occupato (C. 2916)",
+    "Riordino del Consiglio universitario nazionale (C. 3123)",
+    "Mercoledì 13 alle 15: domande dei deputati al governo",
+    "Venerdì 15 solo se serve per i voti; alle 9.30 interpellanze urgenti"
+   ]
+  },
+  {
+   "data": "2027-01-14",
+   "ramo": "CS",
+   "tipo": "seduta",
+   "dove": "Parlamento in seduta comune",
+   "cosa": "Alle 9 deputati e senatori votano insieme per eleggere dieci componenti del Consiglio superiore della magistratura (terzo tentativo)"
+  },
+  {
+   "data": "2027-01-14",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Alle 15 il ministro della Giustizia riferisce sull'amministrazione della giustizia"
+  },
+  {
+   "data": "2027-01-15",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Inizia la discussione su autonomia del Veneto e sequestro dei telefoni",
+   "punti": [
+    "Più autonomia alla Regione Veneto (C. 3164)",
+    "Nuove regole per il sequestro di telefoni, computer e memorie digitali (C. 1822, già approvata dal Senato)"
+   ]
+  },
+  {
+   "data": "2027-01-18",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Inizia la discussione sulla maggiore autonomia della Liguria (C. 3161)"
+  },
+  {
+   "data": "2027-01-19",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Morte medicalmente assistita",
+   "fine": "2027-01-21",
+   "punti": [
+    "Disposizioni sulla morte medicalmente assistita (S. 65 e altri), se la commissione finisce in tempo",
+    "Possibili comunicazioni sugli aiuti militari all'Ucraina e relazione sulla giustizia"
+   ]
+  },
+  {
+   "data": "2027-01-19",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Voti sull'autonomia di Veneto e Liguria",
+   "fine": "2027-01-22",
+   "punti": [
+    "Veneto (C. 3164): da concludere entro il 20 gennaio",
+    "Liguria (C. 3161): da concludere entro il 21 gennaio",
+    "Per approvarle serve la maggioranza assoluta, cioè più della metà di tutti i deputati e non solo dei presenti",
+    "Mercoledì 20 alle 15: domande dei deputati al governo",
+    "Venerdì 22 per i voti solo se serve"
+   ]
+  },
+  {
+   "data": "2027-01-22",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Alle 9.30 autonomia di Lombardia e Piemonte e decreto infrastrutture",
+   "punti": [
+    "Autonomia della Lombardia (C. 3162)",
+    "Autonomia del Piemonte (C. 3163)",
+    "Decreto infrastrutture (S. 2110), se arriva dal Senato: è già annunciata la richiesta di fiducia"
+   ]
+  },
+  {
+   "data": "2027-01-25",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Fiducia sul decreto infrastrutture (S. 2110)",
+   "punti": [
+    "Ore 14: dichiarazioni di voto",
+    "Ore 15.50: voto di fiducia, con i deputati chiamati per nome",
+    "Dalle 17: seguito dell'esame",
+    "Solo se il Senato ha già trasmesso il decreto"
+   ]
+  },
+  {
+   "data": "2027-01-25",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-01-29"
+  },
+  {
+   "data": "2027-01-26",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Decreto infrastrutture, autonomia di Lombardia e Piemonte, caccia",
+   "fine": "2027-01-29",
+   "punti": [
+    "Decreto infrastrutture (S. 2110): seguito e voto",
+    "Autonomia della Lombardia (C. 3162): da concludere entro il 27 gennaio",
+    "Autonomia del Piemonte (C. 3163): da concludere entro il 28 gennaio",
+    "Modifiche alla legge sulla fauna selvatica e la caccia (C. 2984)",
+    "Sequestro di telefoni, computer e memorie digitali (C. 1822)",
+    "Mercoledì 27 alle 15: domande dei deputati al governo",
+    "Venerdì 29 per i voti solo se serve"
+   ]
+  },
+  {
+   "data": "2027-01-29",
+   "ramo": "C",
+   "tipo": "seduta",
+   "dove": "Camera, Aula",
+   "cosa": "Alle 9.30 ippicoltura, musica a scuola e mozione sull'Ucraina",
+   "punti": [
+    "Regole per l'allevamento dei cavalli (C. 329)",
+    "Educazione musicale dal nido alle superiori, in via sperimentale (C. 2392)",
+    "Mozione che chiede di interrompere l'invio di armi e fondi all'Ucraina e revocare le sanzioni alla Russia (n. 1-00613)"
+   ]
+  },
+  {
+   "data": "2027-02-02",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Sicurezza e disagio giovanile",
+   "fine": "2027-02-04",
+   "punti": [
+    "Sicurezza e prevenzione del disagio giovanile (S. 1990)",
+    "Vigilanza sulle cooperative (se la Camera lo approva prima)",
+    "Servizi sanitari di reumatologia (S. 946)",
+    "Animali da compagnia sui mezzi di trasporto (S. 1943)"
+   ]
+  },
+  {
+   "data": "2027-02-09",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Rilascio degli immobili, educazione affettiva a scuola",
+   "fine": "2027-02-11",
+   "punti": [
+    "Rilascio degli immobili (S. 1896)",
+    "Assistenza sanitaria di prossimità (S. 227, 726, 811)",
+    "Educazione sentimentale e affettiva nelle scuole (S. 1664), se la commissione finisce in tempo"
+   ]
+  },
+  {
+   "data": "2027-02-15",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-02-19"
+  },
+  {
+   "data": "2027-02-23",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Cognome ai figli, porti",
+   "fine": "2027-02-25",
+   "punti": [
+    "Attribuzione del cognome ai figli (S. 2 e altri), se la commissione finisce in tempo",
+    "Gestione dei porti (se la Camera lo approva prima)"
+   ]
+  },
+  {
+   "data": "2027-02-28",
+   "ramo": "CS",
+   "tipo": "scadenza",
+   "dove": "Camera e Senato",
+   "cosa": "Conversione del decreto Milleproroghe, che rinvia molte scadenze di legge. Il giorno esatto si saprà con la pubblicazione in Gazzetta Ufficiale: da lì il Parlamento ha 60 giorni",
+   "quando": "fine feb"
+  },
+  {
+   "data": "2027-03-02",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Regole per le lobby, fisco e consumatori",
+   "fine": "2027-03-04",
+   "punti": [
+    "Rappresentanza di interessi, cioè le lobby (S. 1780, già approvata dalla Camera)",
+    "Fisco e tutela dei consumatori (S. 1942)",
+    "Mozioni da definire"
+   ]
+  },
+  {
+   "data": "2027-03-09",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Allontanamento dei minori, architettura, pensionati",
+   "fine": "2027-03-11",
+   "punti": [
+    "Allontanamento del minore (S. 1831)",
+    "Promozione dell'architettura (S. 1112 e 1711)",
+    "Incentivi fiscali per i pensionati che rientrano in Italia (S. 1495)"
+   ]
+  },
+  {
+   "data": "2027-03-16",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Accordi internazionali, sport come cura",
+   "fine": "2027-03-18",
+   "punti": [
+    "Ratifiche di accordi internazionali",
+    "Esercizio fisico come strumento di prevenzione e terapia (S. 287 e 1231)",
+    "Possibili comunicazioni del Presidente del Consiglio prima del Consiglio europeo del 18 e 19 marzo"
+   ]
+  },
+  {
+   "data": "2027-03-23",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Rigenerazione urbana",
+   "fine": "2027-03-25",
+   "punti": [
+    "Rigenerazione urbana (S. 29 e altri)",
+    "Giovedì 25 solo se serve"
+   ]
+  },
+  {
+   "data": "2027-03-31",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Mozioni da definire e argomenti rimasti in sospeso",
+   "fine": "2027-04-01",
+   "quando": "31 mar-1 apr"
+  },
+  {
+   "data": "2027-04-06",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Sicurezza delle piscine, trasporto accessibile",
+   "fine": "2027-04-08",
+   "punti": [
+    "Salute e sicurezza nelle piscine (se la Camera lo approva prima)",
+    "Trasporto pubblico per le persone a mobilità ridotta (S. 210)"
+   ]
+  },
+  {
+   "data": "2027-04-13",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Immigrazione e protezione internazionale",
+   "fine": "2027-04-15",
+   "punti": [
+    "Immigrazione e protezione internazionale (S. 1869)",
+    "Incentivi per gli studenti meritevoli (S. 1954)"
+   ]
+  },
+  {
+   "data": "2027-04-19",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-04-23"
+  },
+  {
+   "data": "2027-04-27",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Circoscrizioni giudiziarie, tifosi nelle società sportive",
+   "fine": "2027-04-29",
+   "punti": [
+    "Circoscrizioni giudiziarie (se la Camera lo approva prima)",
+    "Partecipazione popolare alle società sportive (S. 1120, già approvata dalla Camera)",
+    "In aprile può aggiungersi il Documento di finanza pubblica 2027"
+   ]
+  },
+  {
+   "data": "2027-05-04",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Imputabilità dei minori, codice dell'edilizia",
+   "fine": "2027-05-06",
+   "punti": [
+    "Imputabilità del minore (se la Camera lo approva prima)",
+    "Codice dell'edilizia e delle costruzioni (se la Camera lo approva prima)"
+   ]
+  },
+  {
+   "data": "2027-05-10",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-05-14"
+  },
+  {
+   "data": "2027-05-18",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Identificazione degli agenti, garante degli anziani, stipendi",
+   "fine": "2027-05-20",
+   "punti": [
+    "Identificazione degli agenti di pubblica sicurezza (S. 256, 289, 735), se la commissione finisce in tempo",
+    "Garante degli anziani (S. 535)",
+    "Contributi figurativi per madri e caregiver familiari (S. 999)",
+    "Potere d'acquisto degli stipendi e rinnovo dei contratti (S. 1739)"
+   ]
+  },
+  {
+   "data": "2027-05-25",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Recupero degli immobili pubblici",
+   "fine": "2027-05-27",
+   "punti": [
+    "Recupero del patrimonio immobiliare pubblico (S. 1895)",
+    "Mozioni da definire"
+   ]
+  },
+  {
+   "data": "2027-06-01",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Accordi internazionali da ratificare e argomenti rimasti in sospeso"
+  },
+  {
+   "data": "2027-06-03",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Risposte del governo alle interrogazioni"
+  },
+  {
+   "data": "2027-06-07",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-06-11"
+  },
+  {
+   "data": "2027-06-15",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Ingerenze straniere, dipendenza digitale",
+   "fine": "2027-06-17",
+   "punti": [
+    "«Scudo democratico» contro le ingerenze straniere (S. 1473)",
+    "Prevenzione della dipendenza digitale (S. 1981)",
+    "Protezione dalle radiazioni (S. 1043)",
+    "Sicurezza degli impianti ludici (S. 2037)",
+    "Possibili comunicazioni del Presidente del Consiglio prima del Consiglio europeo del 17 e 18 giugno"
+   ]
+  },
+  {
+   "data": "2027-06-22",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Maltrattamenti nelle scuole dell'infanzia",
+   "fine": "2027-06-24",
+   "punti": [
+    "Contrasto ai maltrattamenti nelle scuole dell'infanzia e nelle strutture socio-sanitarie (S. 278)",
+    "Commissione centrale per le professioni sanitarie (se la Camera lo approva prima)",
+    "Mozioni da definire"
+   ]
+  },
+  {
+   "data": "2027-06-28",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-07-02",
+   "quando": "28 giu-2 lug"
+  },
+  {
+   "data": "2027-07-06",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Processo d'appello, Irpef dei giovani, intercettazioni",
+   "fine": "2027-07-08",
+   "punti": [
+    "Oralità e contraddittorio nel processo penale d'appello (S. 1217)",
+    "Irpef dimezzata per i lavoratori tra 25 e 35 anni (S. 1421)",
+    "Uso delle intercettazioni in altri procedimenti (S. 1961)",
+    "Formazione e attività degli imam (S. 707)"
+   ]
+  },
+  {
+   "data": "2027-07-13",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Conti dello Stato, psicologo a scuola, occupazioni abusive",
+   "fine": "2027-07-15",
+   "punti": [
+    "Rendiconto 2026 e assestamento 2027, cioè i conti dello Stato",
+    "Psicologo scolastico (S. 1587)",
+    "Contrasto all'occupazione abusiva di immobili (S. 1542)",
+    "Mozioni da definire"
+   ]
+  },
+  {
+   "data": "2027-07-19",
+   "ramo": "S",
+   "tipo": "commissioni",
+   "dove": "Senato, commissioni",
+   "cosa": "Settimana di lavoro nelle commissioni. L'Aula si riunisce solo se ci sono decreti o leggi legate alla manovra",
+   "fine": "2027-07-23"
+  },
+  {
+   "data": "2027-07-27",
+   "ramo": "S",
+   "tipo": "seduta",
+   "dove": "Senato, Aula",
+   "cosa": "Argomenti rimasti in sospeso. È l'ultima settimana del calendario già approvato",
+   "fine": "2027-07-29"
+  },
+  {
+   "data": "2027-10-12",
+   "ramo": "CS",
+   "tipo": "scadenza",
+   "dove": "Camera e Senato",
+   "cosa": "Scadenza naturale della legislatura, cinque anni dopo la prima seduta del 13 ottobre 2022. Le elezioni possono arrivare anche prima",
+   "quando": "ottobre"
+  }
+ ],
+ "fino": {
+  "C": "2027-01-29",
+  "S": "2027-07-29"
+ }
+}

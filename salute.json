@@ -1,0 +1,45 @@
+{
+ "giro": "2027-01-02T17:30+00:00",
+ "votiCamera": "2026-12-01",
+ "votiSenato": "2026-12-29",
+ "leggi": "2027-01-02",
+ "interrogazioni": "2026-12-23",
+ "interrogazioni_provato": "2027-01-02",
+ "resoconti": "20261223",
+ "calendario": {
+  "C": "2027-01-29",
+  "S": "2027-07-29"
+ },
+ "guai": [],
+ "note": [
+  "Interrogazioni: il servizio dati della Camera non è disponibile",
+  "Voti: il servizio dati della Camera non è disponibile"
+ ],
+ "registro": [
+  [
+   "2026-12-29",
+   1,
+   ""
+  ],
+  [
+   "2026-12-30",
+   1,
+   ""
+  ],
+  [
+   "2026-12-31",
+   1,
+   ""
+  ],
+  [
+   "2027-01-01",
+   1,
+   ""
+  ],
+  [
+   "2027-01-02",
+   1,
+   ""
+  ]
+ ]
+}
